@@ -1,0 +1,72 @@
+# This block is supported for backward compatibility
+# but it is not used by DiffLQN
+G
+"simple-qn.lqn"
+0.0001
+500
+1
+0.5
+-1
+
+# Processors declaration, with multiplicity
+P 3
+p Proc0 f m 1000 
+p Proc1 f m 3 
+p Proc2 f m 3 
+-1
+
+# Tasks declaration
+T 3
+t Task0 r  Entr0  -1 Proc0 m 1
+t Task1 n  Entr1  -1 Proc1 m 10
+t Task2 n  Entr2  -1 Proc2 m 10
+-1
+
+
+# Entries declaration
+E 0
+#activity declarations
+A Entr0 acti0  
+A Entr1 acti1  
+A Entr2 acti2  
+-1
+
+A Task0
+s acti0 1.0s acti01 0.00000001y acti01 Entr1 1.0
+:
+acti0 -> acti01
+-1
+A Task1
+s acti1 0.1s acti12 0.00000001s acti12_response 0.00001
+y acti12 Entr2 1.0
+:
+acti1 -> acti12;acti12 -> acti12_response
+;acti12_response[Entr1]
+
+-1
+A Task2
+s acti2 0.1s acti2_response 0.00001
+:
+acti2 -> acti2_response
+;acti2_response[Entr2]
+
+-1
+
+
+# DiffLQN settings, starting with #!
+# These will be ignored by LQNS
+
+# 1. Solver settings
+#! v 1.0e5           # fast rate to approximate instantaneous events
+#! solver ode        # ODE analysis - solver sim will run simulation
+#! confidence_percent_error 0.5
+#! stoptime 2000.0     # integration time horizon
+#! solver_abs_tol 0.000001
+#! steady_abs_tol 0.000001
+
+# 2. Output settings
+#! throughput: Browse
+#! responsetime: Browse -1
+
+# 3. Export settings
+#! export csv
